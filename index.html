@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Yashwanth Khatri — Full-Stack & Cross-Platform Product Engineer (4+ Years Experience). React.js, Next.js, React Native, Node.js, BLE Hardware SDK & Figma Design Systems." />
+  <title>Yashwanth Khatri — Full-Stack & Cross-Platform Product Engineer</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. SEMANTIC DESIGN TOKENS (APPLE-INSPIRED LIGHT DEFAULT + OBSIDIAN DARK)
+       ========================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg-canvas: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #FBFBFD;
+      --bg-pill: rgba(15, 23, 42, 0.045);
+      --bg-pill-hover: rgba(15, 23, 42, 0.085);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-sky: #0284C7;
+      --accent-sky-soft: rgba(2, 132, 199, 0.10);
+      --accent-indigo: #4F46E5;
+      --accent-indigo-soft: rgba(79, 70, 229, 0.10);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+      --border-hairline: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --glass-header: rgba(251, 251, 253, 0.82);
+      --shadow-card: 0 4px 24px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-card-hover: 0 18px 40px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-drawer: -12px 0 48px rgba(15, 23, 42, 0.12);
+
+      /* Typography & Geometry Tokens */
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-card: 24px;
+      --radius-inner: 16px;
+      --radius-pill: 9999px;
+      --transition-apple: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #000000;
+      --bg-surface: #111827;
+      --bg-surface-alt: #090D16;
+      --bg-pill: rgba(248, 250, 252, 0.07);
+      --bg-pill-hover: rgba(248, 250, 252, 0.13);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-sky: #38BDF8;
+      --accent-sky-soft: rgba(56, 189, 248, 0.14);
+      --accent-indigo: #818CF8;
+      --accent-indigo-soft: rgba(129, 140, 248, 0.14);
+      --accent-emerald: #10B981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.15);
+      --border-hairline: rgba(248, 250, 252, 0.10);
+      --border-strong: rgba(248, 250, 252, 0.22);
+      --glass-header: rgba(9, 13, 22, 0.82);
+      --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.45);
+      --shadow-card-hover: 0 20px 44px rgba(0, 0, 0, 0.65);
+      --shadow-drawer: -12px 0 48px rgba(0, 0, 0, 0.72);
+    }
+
+    /* ==========================================================================
+       2. GLOBAL BASE & EDITORIAL TYPOGRAPHY
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      transition: background-color 0.32s ease, color 0.32s ease;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-mono-tech {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .apple-headline {
+      letter-spacing: -0.035em;
+      line-height: 1.07;
+    }
+
+    .apple-subheadline {
+      letter-spacing: -0.022em;
+      line-height: 1.22;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-sky) 0%, var(--accent-indigo) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Sticky Frosted Glass Header */
+    .glass-nav {
+      background: var(--glass-header);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.32s ease, border-color 0.32s ease;
+    }
+
+    /* Bento Cards & Inner Surfaces */
+    .bento-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition-apple), box-shadow var(--transition-apple), border-color var(--transition-apple), background-color 0.32s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .surface-alt {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      transition: background-color 0.32s ease, border-color 0.32s ease;
+    }
+
+    /* Interactive Buttons & Pills */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-sky) 0%, var(--accent-indigo) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+      box-shadow: 0 10px 26px rgba(79, 70, 229, 0.32);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-pill);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-pill-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .filter-pill {
+      background-color: var(--bg-pill);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .filter-pill:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-pill-hover);
+    }
+
+    .filter-pill.active {
+      background-color: var(--text-primary);
+      color: var(--bg-canvas);
+      font-weight: 600;
+    }
+
+    .case-tab {
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .case-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .case-tab.active {
+      color: var(--accent-sky);
+      border-bottom-color: var(--accent-sky);
+      font-weight: 600;
+    }
+
+    /* Drawer Overlay & Panel */
+    .drawer-backdrop {
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      background-color: var(--bg-surface);
+      border-left: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-drawer);
+      transform: translateX(100%);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.32s ease;
+    }
+
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    /* Availability Pulse Animation */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .pulse-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: var(--accent-emerald);
+      animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Print Stylesheet for ATS Resume Modal */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printableResumeArea,
+      #printableResumeArea * {
+        visibility: visible !important;
+      }
+      #printableResumeArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        box-shadow: none !important;
+      }
+      @page {
+        margin: 10mm 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. STICKY FROSTED-GLASS HEADER
+       ======================================================================== -->
+  <header class="glass-nav sticky top-0 z-40 w-full">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#" class="flex items-center gap-2.5 focus:outline-none shrink-0">
+        <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white font-display font-bold text-sm shadow-sm"
+             style="background: linear-gradient(135deg, var(--accent-sky), var(--accent-indigo));">
+          YK
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-[15px] tracking-tight leading-none" style="color: var(--text-primary);">Yashwanth Khatri</span>
+          <span class="text-[11px] font-mono-tech mt-0.5" style="color: var(--text-secondary);">Product Engineer</span>
+        </div>
+      </a>
+
+      <!-- Anchor Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-[13.5px] font-medium" style="color: var(--text-secondary);">
+        <a href="#ecosystem" class="transition-colors hover:opacity-100" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">Ecosystem</a>
+        <a href="#case-studies" class="transition-colors hover:opacity-100" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">Architecture</a>
+        <a href="#workflow" class="transition-colors hover:opacity-100" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">Engineering Style</a>
+        <a href="#contact" class="transition-colors hover:opacity-100" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">Contact</a>
+      </nav>
+
+      <!-- Action Controls: Tokens Inspector, Theme Toggle, Resume Modal -->
+      <div class="flex items-center gap-2">
+        <button id="openTokensBtn" type="button"
+                class="btn-secondary px-3 py-1.5 text-[12px] font-mono-tech flex items-center gap-1.5 cursor-pointer"
+                title="Inspect Live CSS Design Tokens">
+          <svg class="w-3.5 h-3.5" style="color: var(--accent-sky);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+          </svg>
+          <span>Tokens</span>
+        </button>
+
+        <button id="openResumeHeaderBtn" type="button"
+                class="btn-secondary px-3.5 py-1.5 text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer">
+          <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-emerald);"></span>
+          <span>Resume</span>
+        </button>
+
+        <button id="themeToggleBtn" type="button"
+                aria-label="Toggle Light or Dark Theme"
+                class="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-colors"
+                style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline); color: var(--text-primary);">
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================================
+         2. HERO & HR FAST-TRACK BAR
+         ======================================================================== -->
+    <section class="pt-14 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-8">
+      <div class="max-w-[1000px] mx-auto text-center">
+        <!-- Live Availability Pill -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full mb-7 text-[12.5px] font-medium"
+             style="background-color: var(--bg-surface); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-card);">
+          <span class="relative flex h-2.5 w-2.5 pulse-dot">
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5" style="background-color: var(--accent-emerald);"></span>
+          </span>
+          <span style="color: var(--text-primary);">Available for Senior Full-Stack &amp; Product Engineering Roles</span>
+          <span style="color: var(--border-strong);">•</span>
+          <span class="font-mono-tech font-semibold" style="color: var(--accent-emerald);">30 Days Notice</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="apple-headline text-3xl sm:text-5xl lg:text-[64px] font-extrabold tracking-tight mb-6">
+          Engineering complete product ecosystems.
+          <span class="block gradient-text mt-1.5">From silicon to screen.</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="max-w-[740px] mx-auto text-base sm:text-[19px] leading-relaxed mb-7"
+           style="color: var(--text-secondary);">
+          <strong style="color: var(--text-primary); font-weight: 600;">4+ years</strong> architecting end-to-end web platforms, real-time BLE hardware systems, and cross-platform iOS &amp; Android ecosystems from ground zero.
+        </p>
+
+        <!-- Core Stack Pill (Location removed from Hero per preference) -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-[13px] mb-9">
+          <span class="px-4 py-1.5 rounded-full font-mono-tech font-medium" style="background-color: var(--accent-sky-soft); color: var(--accent-sky);">
+            React.js • Next.js • React Native (iOS &amp; Android) • Node.js • TypeScript • Figma Design Tokens
+          </span>
+        </div>
+
+        <!-- Primary & Recruiter Action Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-16">
+          <button id="openResumeHeroBtn" type="button" class="btn-primary px-7 py-3.5 text-[14.5px] inline-flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span>View ATS Resume</span>
+          </button>
+
+          <button type="button" data-copy="yeshwanth.khatri123@gmail.com" data-toast="Email copied to clipboard"
+                  class="copy-trigger btn-secondary px-5 py-3.5 text-[14px] inline-flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" style="color: var(--accent-sky);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+            </svg>
+            <span>Copy Email</span>
+          </button>
+
+          <button type="button" data-copy="+91 9908023400" data-toast="Phone number copied to clipboard"
+                  class="copy-trigger btn-secondary px-5 py-3.5 text-[14px] inline-flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" style="color: var(--accent-indigo);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <span>Copy Phone</span>
+          </button>
+
+          <a href="https://linkedin.com/in/yashwanth-khatr" target="_blank" rel="noopener noreferrer"
+             class="btn-secondary px-5 py-3.5 text-[14px] inline-flex items-center gap-2">
+            <span>LinkedIn</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Key Metrics Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 text-left">
+          <div class="bento-card p-6">
+            <div class="font-mono-tech text-3xl sm:text-4xl font-bold tracking-tight mb-1 gradient-text">4+ Yrs</div>
+            <div class="text-[14px] font-semibold" style="color: var(--text-primary);">Production Experience</div>
+            <div class="text-[12.5px] mt-0.5" style="color: var(--text-secondary);">Zero-to-one product delivery</div>
+          </div>
+
+          <div class="bento-card p-6">
+            <div class="font-mono-tech text-3xl sm:text-4xl font-bold tracking-tight mb-1" style="color: var(--accent-sky);">50+ Apps</div>
+            <div class="text-[14px] font-semibold" style="color: var(--text-primary);">Shipped to Production</div>
+            <div class="text-[12.5px] mt-0.5" style="color: var(--text-secondary);">iOS, Android, Next.js &amp; ERP</div>
+          </div>
+
+          <div class="bento-card p-6">
+            <div class="font-mono-tech text-3xl sm:text-4xl font-bold tracking-tight mb-1" style="color: var(--accent-indigo);">5 Native</div>
+            <div class="text-[14px] font-semibold" style="color: var(--text-primary);">React Native Ecosystems</div>
+            <div class="text-[12.5px] mt-0.5" style="color: var(--text-secondary);">BLE hardware, GPS &amp; offline sync</div>
+          </div>
+
+          <div class="bento-card p-6">
+            <div class="font-mono-tech text-3xl sm:text-4xl font-bold tracking-tight mb-1" style="color: var(--accent-emerald);">&lt;200ms</div>
+            <div class="text-[14px] font-semibold" style="color: var(--text-primary);">API &amp; SSR Latency</div>
+            <div class="text-[12.5px] mt-0.5" style="color: var(--text-secondary);">95+ Lighthouse Web Vitals</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         3. INTERACTIVE ECOSYSTEM EXPLORER (FILTERABLE BENTO GRID)
+         ======================================================================== -->
+    <section id="ecosystem" class="py-20 sm:py-28 px-4 sm:px-8" style="border-top: 1px solid var(--border-hairline);">
+      <div class="max-w-[1160px] mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <div class="font-mono-tech text-xs uppercase tracking-widest font-semibold mb-2" style="color: var(--accent-sky);">
+              Selected Flagship Work • 50+ Production Releases
+            </div>
+            <h2 class="apple-subheadline text-3xl sm:text-5xl font-bold tracking-tight">
+              Cross-Platform Ecosystems. <span style="color: var(--text-secondary);">Selected highlights.</span>
+            </h2>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2" id="ecosystemFilters">
+            <button type="button" class="filter-pill active px-4 py-2 text-[13px]" data-filter="all">All (7)</button>
+            <button type="button" class="filter-pill px-4 py-2 text-[13px]" data-filter="mobile">Mobile Apps</button>
+            <button type="button" class="filter-pill px-4 py-2 text-[13px]" data-filter="web">Web &amp; Storefront</button>
+            <button type="button" class="filter-pill px-4 py-2 text-[13px]" data-filter="enterprise">Enterprise &amp; Hardware</button>
+          </div>
+        </div>
+
+        <!-- 7-Card Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6" id="bentoGrid">
+
+          <!-- CARD 1: BRICKBUCKET BUYER APP & STOREFRONT (6 Cols) -->
+          <article class="bento-card p-7 sm:p-8 lg:col-span-6 flex flex-col justify-between reveal" data-category="mobile web">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-mono-tech font-semibold"
+                      style="background-color: var(--accent-emerald-soft); color: var(--accent-emerald);">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-emerald);"></span>
+                  Live Production
+                </span>
+                <span class="text-xs font-mono-tech" style="color: var(--text-muted);">Android / iOS + Next.js</span>
+              </div>
+
+              <h3 class="text-2xl font-bold tracking-tight mb-2.5">
+                Brickbucket Buyer App &amp; Storefront
+              </h3>
+              <p class="text-[14.5px] leading-relaxed mb-5" style="color: var(--text-secondary);">
+                React Native (Android/iOS) &amp; Next.js SEO-optimized storefront for 1-hour &amp; scheduled construction material delivery. Features guest-to-user cart merging, Brick Points loyalty rewards, dynamic multi-filter sorting, and Android App Links.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <a href="https://play.google.com/store/apps/details?id=com.brickbucket.buyer" target="_blank" rel="noopener noreferrer"
+                   class="btn-primary px-4 py-2 text-[12.5px] inline-flex items-center gap-1.5">
+                  <span>Google Play App</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </a>
+                <a href="https://brickbucket.in" target="_blank" rel="noopener noreferrer"
+                   class="btn-secondary px-4 py-2 text-[12.5px] font-semibold inline-flex items-center gap-1.5">
+                  <span>Buyer Web (Mobile-First)</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </a>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">React Native</span>
+                <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">Next.js SSR</span>
+                <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">Redux Toolkit</span>
+                <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">App Links</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: MEASURIT — BLE SPATIAL MEASUREMENT APP (6 Cols) -->
+          <article class="bento-card p-7 sm:p-8 lg:col-span-6 flex flex-col justify-between reveal" data-category="mobile enterprise">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-mono-tech font-semibold"
+                      style="background-color: var(--accent-indigo-soft); color: var(--accent-indigo);">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-indigo);"></span>
+                  Enterprise / Internal Suite
+                </span>
+                <span class="text-xs font-mono-tech" style="color: var(--text-muted);">BLE Hardware &amp; SDK</span>
+              </div>
+
+              <h3 class="text-2xl font-bold tracking-tight mb-2.5">
+                Measurit — BLE Spatial Measurement App
+              </h3>
+              <p class="text-[14.5px] leading-relaxed mb-4" style="color: var(--text-secondary);">
+                React Native app integrated with GLM Bluetooth (BLE) laser rangefinder hardware &amp; SDK. Captures live distance streams, auto-calculates room/project surface areas, validates GPS coordinates, and generates instant quotations.
+              </p>
+
+              <!-- Inline SVG Data-Flow Architecture Diagram -->
+              <div class="surface-alt p-3.5 mb-4">
+                <div class="text-[10.5px] font-mono-tech uppercase tracking-wider mb-2 flex justify-between" style="color: var(--text-muted);">
+                  <span>Data-Flow Architecture</span>
+                  <span style="color: var(--accent-emerald);">● Live GATT Stream</span>
+                </div>
+                <svg viewBox="0 0 560 76" class="w-full h-auto" fill="none">
+                  <rect x="2" y="10" width="124" height="56" rx="10" fill="var(--bg-surface)" stroke="var(--accent-indigo)" stroke-width="1.4"/>
+                  <text x="64" y="34" text-anchor="middle" fill="var(--text-primary)" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">GLM BLE</text>
+                  <text x="64" y="49" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="9">Rangefinder</text>
+
+                  <path d="M128 38H146" stroke="var(--accent-indigo)" stroke-width="1.5"/>
+                  <polygon points="146,34 152,38 146,42" fill="var(--accent-indigo)"/>
+
+                  <rect x="154" y="10" width="122" height="56" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                  <text x="215" y="34" text-anchor="middle" fill="var(--text-primary)" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">Native SDK</text>
+                  <text x="215" y="49" text-anchor="middle" fill="var(--accent-sky)" font-family="JetBrains Mono, monospace" font-size="9">Stream Parser</text>
+
+                  <path d="M278 38H296" stroke="var(--accent-sky)" stroke-width="1.5"/>
+                  <polygon points="296,34 302,38 296,42" fill="var(--accent-sky)"/>
+
+                  <rect x="304" y="10" width="114" height="56" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                  <text x="361" y="34" text-anchor="middle" fill="var(--text-primary)" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">Area Engine</text>
+                  <text x="361" y="49" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="9">Geometric Math</text>
+
+                  <path d="M420 38H438" stroke="var(--accent-emerald)" stroke-width="1.5"/>
+                  <polygon points="438,34 444,38 438,42" fill="var(--accent-emerald)"/>
+
+                  <rect x="446" y="10" width="112" height="56" rx="10" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" stroke-width="1.2"/>
+                  <text x="502" y="34" text-anchor="middle" fill="var(--text-primary)" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">Offline Sync</text>
+                  <text x="502" y="49" text-anchor="middle" fill="var(--accent-emerald)" font-family="JetBrains Mono, monospace" font-size="9">/ REST API</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">React Native</span>
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">BLE SDK</span>
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">GPS Validation</span>
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">Node.js API</span>
+            </div>
+          </article>
+
+          <!-- CARD 3: DELIVERY PARTNER APP & DISPATCH WEB (4 Cols) -->
+          <article class="bento-card p-7 lg:col-span-4 flex flex-col justify-between reveal" data-category="mobile web">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-mono-tech font-semibold"
+                      style="background-color: var(--accent-sky-soft); color: var(--accent-sky);">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-sky);"></span>
+                  Live Web Portal • Partner Auth
+                </span>
+              </div>
+              <h3 class="text-xl font-bold tracking-tight mb-2.5">
+                Delivery Partner App &amp; Dispatch Web
+              </h3>
+              <p class="text-[14px] leading-relaxed mb-5" style="color: var(--text-secondary);">
+                Cross-platform React Native app and web portal for live shipment routing, Google Maps polylines, 100m geofencing verification, proof-of-delivery photo uploads, and OTP handoffs.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <a href="https://brickbucket.in/delivery" target="_blank" rel="noopener noreferrer"
+                   class="btn-secondary px-4 py-2 text-[12px] font-semibold inline-flex items-center gap-1.5">
+                  <span>Live Portal (Partner Login)</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </a>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">Google Maps API</span>
+                <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">100m Geofencing</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: KRAFTO TILES BRAND & E-CATALOGUE PLATFORM (4 Cols) -->
+          <article class="bento-card p-7 lg:col-span-4 flex flex-col justify-between reveal" data-category="web">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-mono-tech font-semibold"
+                      style="background-color: var(--accent-emerald-soft); color: var(--accent-emerald);">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-emerald);"></span>
+                  Live Production
+                </span>
+              </div>
+              <h3 class="text-xl font-bold tracking-tight mb-2.5">
+                Krafto Tiles Brand &amp; E-Catalogue Platform
+              </h3>
+              <p class="text-[14px] leading-relaxed mb-5" style="color: var(--text-secondary);">
+                High-craft responsive brand website and interactive tile catalogue built with React.js, HTML5, CSS3, and Tailwind CSS with optimized Core Web Vitals.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <a href="https://kraftotiles.com/" target="_blank" rel="noopener noreferrer"
+                   class="btn-primary px-4 py-2 text-[12px] inline-flex items-center gap-1.5">
+                  <span>Visit Live Site</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </a>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">React.js</span>
+                <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">Tailwind CSS</span>
+                <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">HTML5 / CSS3</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 5: BRICKBUCKET SUPPLIER APP (4 Cols) -->
+          <article class="bento-card p-7 lg:col-span-4 flex flex-col justify-between reveal" data-category="mobile enterprise">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-mono-tech font-semibold"
+                      style="background-color: var(--accent-indigo-soft); color: var(--accent-indigo);">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-indigo);"></span>
+                  Enterprise / Internal Suite
+                </span>
+              </div>
+              <h3 class="text-xl font-bold tracking-tight mb-2.5">
+                Brickbucket Supplier App
+              </h3>
+              <p class="text-[14px] leading-relaxed mb-5" style="color: var(--text-secondary);">
+                React Native merchant console for real-time order acceptance, inventory pricing, dispatch scheduling, and settlement tracking with Firebase Cloud Messaging (FCM) alerts.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">React Native</span>
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">FCM Alerts</span>
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">Live RFQ</span>
+            </div>
+          </article>
+
+          <!-- CARD 6: FIELD ASSOCIATE & MARKETING ASSOCIATE APPS (6 Cols) -->
+          <article class="bento-card p-7 sm:p-8 lg:col-span-6 flex flex-col justify-between reveal" data-category="mobile enterprise">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-mono-tech font-semibold"
+                      style="background-color: var(--accent-indigo-soft); color: var(--accent-indigo);">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-indigo);"></span>
+                  Enterprise / Internal Suite
+                </span>
+                <span class="text-xs font-mono-tech" style="color: var(--text-muted);">2 Dedicated Mobile Apps</span>
+              </div>
+              <h3 class="text-2xl font-bold tracking-tight mb-2.5">
+                Field Associate &amp; Marketing Associate Apps
+              </h3>
+              <p class="text-[14.5px] leading-relaxed mb-5" style="color: var(--text-secondary);">
+                Dedicated React Native field operations apps featuring offline-first local persistence, tamper-proof GPS check-ins, camera document pipelines, and lead conversion tracking.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">Offline Persistence</span>
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">GPS Check-ins</span>
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">Camera Pipeline</span>
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">Lead CRM</span>
+            </div>
+          </article>
+
+          <!-- CARD 7: BRICKBUCKET ERP & INTERNAL ADMIN CONSOLE (6 Cols) -->
+          <article class="bento-card p-7 sm:p-8 lg:col-span-6 flex flex-col justify-between reveal" data-category="web enterprise">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-mono-tech font-semibold"
+                      style="background-color: var(--accent-indigo-soft); color: var(--accent-indigo);">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-indigo);"></span>
+                  Enterprise / Internal Suite
+                </span>
+                <span class="text-xs font-mono-tech" style="color: var(--text-muted);">Core Operations ERP</span>
+              </div>
+              <h3 class="text-2xl font-bold tracking-tight mb-2.5">
+                Brickbucket ERP &amp; Internal Admin Console
+              </h3>
+              <p class="text-[14.5px] leading-relaxed mb-5" style="color: var(--text-secondary);">
+                Centralized web operations dashboard managing catalog SKUs, RFQ negotiation workflows, multi-tier Role-Based Access Control (RBAC), returns/case management, and logistics dispatch.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">React.js</span>
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">Node.js / Express</span>
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">RBAC &amp; JWT</span>
+              <span class="px-2.5 py-1 rounded-md text-[11.5px] font-mono-tech" style="background-color: var(--bg-pill); color: var(--text-secondary);">MongoDB</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4. DEEP-DIVE ENGINEERING CASE STUDIES (INTERACTIVE TABBED SELECTOR)
+         ======================================================================== -->
+    <section id="case-studies" class="py-20 sm:py-28 px-4 sm:px-8" style="border-top: 1px solid var(--border-hairline);">
+      <div class="max-w-[1160px] mx-auto">
+        <div class="max-w-[740px] mb-10 reveal">
+          <div class="font-mono-tech text-xs uppercase tracking-widest font-semibold mb-2" style="color: var(--accent-indigo);">
+            Deep-Dive Case Studies • Tech Lead &amp; Manager View
+          </div>
+          <h2 class="apple-subheadline text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+            Built for edge cases, <span style="color: var(--text-secondary);">not just happy paths.</span>
+          </h2>
+          <p class="text-[15.5px]" style="color: var(--text-secondary);">
+            Explore how I architect resilient cross-platform systems—from live hardware Bluetooth streams and 100m geofencing to sub-second Next.js storefronts.
+          </p>
+        </div>
+
+        <!-- Tab Selector -->
+        <div class="flex overflow-x-auto gap-6 sm:gap-8 border-b mb-8 pb-px" style="border-color: var(--border-hairline);" id="caseTabsBar">
+          <button type="button" class="case-tab active pb-3.5 text-[14.5px] whitespace-nowrap" data-tab="0">
+            01. Hardware Telemetry &amp; Spatial Engine (Measurit)
+          </button>
+          <button type="button" class="case-tab pb-3.5 text-[14.5px] whitespace-nowrap" data-tab="1">
+            02. Multi-Sided Quick-Commerce Ecosystem (Brickbucket)
+          </button>
+          <button type="button" class="case-tab pb-3.5 text-[14.5px] whitespace-nowrap" data-tab="2">
+            03. Last-Mile Geofencing &amp; Offline Field Resilience
+          </button>
+        </div>
+
+        <!-- Dynamic Case Study Panel -->
+        <div class="bento-card p-7 sm:p-10 reveal" id="caseStudyPanel"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         5. DESIGN-TO-ENGINEERING WORKFLOW (4-STEP VISUAL PIPELINE)
+         ======================================================================== -->
+    <section id="workflow" class="py-20 sm:py-28 px-4 sm:px-8" style="border-top: 1px solid var(--border-hairline);">
+      <div class="max-w-[1160px] mx-auto">
+        <div class="max-w-[720px] mb-14 reveal">
+          <div class="font-mono-tech text-xs uppercase tracking-widest font-semibold mb-2" style="color: var(--accent-sky);">
+            Design-to-Engineering Workflow
+          </div>
+          <h2 class="apple-subheadline text-3xl sm:text-5xl font-bold tracking-tight">
+            Zero-to-one ownership. <span style="color: var(--text-secondary);">From blank canvas to production release.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Step 01 -->
+          <div class="bento-card p-7 reveal">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-mono-tech font-bold text-sm mb-5"
+                 style="background-color: var(--accent-sky-soft); color: var(--accent-sky);">
+              01
+            </div>
+            <h3 class="text-lg font-bold tracking-tight mb-2">Product R&amp;D &amp; Schema</h3>
+            <p class="text-[14px] leading-relaxed" style="color: var(--text-secondary);">
+              Turning rough business concepts without PRDs into normalized data models, entity relationships, and clear API contracts.
+            </p>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="bento-card p-7 reveal">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-mono-tech font-bold text-sm mb-5"
+                 style="background-color: var(--accent-indigo-soft); color: var(--accent-indigo);">
+              02
+            </div>
+            <h3 class="text-lg font-bold tracking-tight mb-2">Figma UI/UX &amp; Tokens</h3>
+            <p class="text-[14px] leading-relaxed" style="color: var(--text-secondary);">
+              Defining semantic color variables, 8pt spacing grids, and responsive typography ramps for cross-platform visual parity.
+            </p>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="bento-card p-7 reveal">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-mono-tech font-bold text-sm mb-5"
+                 style="background-color: var(--accent-sky-soft); color: var(--accent-sky);">
+              03
+            </div>
+            <h3 class="text-lg font-bold tracking-tight mb-2">Modular Component Build</h3>
+            <p class="text-[14px] leading-relaxed" style="color: var(--text-secondary);">
+              Shipping clean, reusable component primitives across React, Next.js, React Native, and MVC Node.js/Express services.
+            </p>
+          </div>
+
+          <!-- Step 04 -->
+          <div class="bento-card p-7 reveal">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-mono-tech font-bold text-sm mb-5"
+                 style="background-color: var(--accent-emerald-soft); color: var(--accent-emerald);">
+              04
+            </div>
+            <h3 class="text-lg font-bold tracking-tight mb-2">Production Hardening</h3>
+            <p class="text-[14px] leading-relaxed" style="color: var(--text-secondary);">
+              Enforcing error boundaries, token-refresh interceptors, Core Web Vitals optimization, and crash-free store releases.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         6. RECRUITER FAST-TRACK & DIRECT CONTACT
+         ======================================================================== -->
+    <section id="contact" class="py-20 sm:py-28 px-4 sm:px-8" style="border-top: 1px solid var(--border-hairline);">
+      <div class="max-w-[980px] mx-auto">
+        <div class="bento-card p-8 sm:p-12 text-center reveal"
+             style="background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono-tech font-semibold mb-5"
+               style="background-color: var(--accent-emerald-soft); color: var(--accent-emerald);">
+            ● RECRUITER FAST-TRACK
+          </div>
+
+          <h2 class="apple-headline text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+            Ready to build your next flagship product.
+          </h2>
+          <p class="max-w-[620px] mx-auto text-[15.5px] mb-8" style="color: var(--text-secondary);">
+            Looking for a Full-Stack &amp; Cross-Platform Product Engineer who takes complete ownership from Figma tokens to production deployment? Copy my screening summary or open the printable ATS resume.
+          </p>
+
+          <!-- Primary Fast-Track Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3.5 mb-9">
+            <button id="copyScreeningBtn" type="button" class="btn-primary px-7 py-3.5 text-[14.5px] inline-flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+              <span>Copy HR Screening Summary</span>
+            </button>
+
+            <button id="openResumeFooterBtn" type="button" class="btn-secondary px-6 py-3.5 text-[14.5px] font-semibold inline-flex items-center gap-2 cursor-pointer">
+              <span>Open Printable ATS Resume</span>
+            </button>
+          </div>
+
+          <!-- Direct Contact Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-[780px] mx-auto mb-8 text-left">
+            <button type="button" data-copy="yeshwanth.khatri123@gmail.com" data-toast="Email copied to clipboard"
+                    class="copy-trigger surface-alt p-4 flex items-center justify-between hover:border-sky-500 transition-colors cursor-pointer group">
+              <div class="min-w-0">
+                <div class="text-[11px] font-mono-tech uppercase" style="color: var(--text-muted);">Email</div>
+                <div class="text-[13px] font-semibold truncate mt-0.5" style="color: var(--text-primary);">yeshwanth.khatri123@gmail.com</div>
+              </div>
+              <svg class="w-4 h-4 shrink-0 ml-2 opacity-60 group-hover:opacity-100" style="color: var(--accent-sky);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+            </button>
+
+            <button type="button" data-copy="+91 9908023400" data-toast="Phone number copied to clipboard"
+                    class="copy-trigger surface-alt p-4 flex items-center justify-between hover:border-indigo-500 transition-colors cursor-pointer group">
+              <div>
+                <div class="text-[11px] font-mono-tech uppercase" style="color: var(--text-muted);">Phone / WhatsApp</div>
+                <div class="text-[13px] font-semibold font-mono-tech mt-0.5" style="color: var(--text-primary);">+91 9908023400</div>
+              </div>
+              <svg class="w-4 h-4 shrink-0 ml-2 opacity-60 group-hover:opacity-100" style="color: var(--accent-indigo);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+            </button>
+
+            <a href="https://linkedin.com/in/yashwanth-khatr" target="_blank" rel="noopener noreferrer"
+               class="surface-alt p-4 flex items-center justify-between hover:border-sky-500 transition-colors group">
+              <div>
+                <div class="text-[11px] font-mono-tech uppercase" style="color: var(--text-muted);">LinkedIn</div>
+                <div class="text-[13px] font-semibold mt-0.5" style="color: var(--text-primary);">in/yashwanth-khatr</div>
+              </div>
+              <svg class="w-4 h-4 shrink-0 ml-2 opacity-60 group-hover:opacity-100" style="color: var(--accent-sky);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-mono-tech" style="color: var(--text-secondary);">
+            <span>📍 Vijayawada (Open to Bengaluru, Noida, Hyderabad &amp; Remote)</span>
+            <span>•</span>
+            <span>⏱️ Notice Period: 30 Days</span>
+            <span>•</span>
+            <span>💼 4+ Years Experience</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 px-4 sm:px-8 text-xs" style="border-top: 1px solid var(--border-hairline); color: var(--text-muted);">
+    <div class="max-w-[1160px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>© 2026 Yashwanth Khatri • Built with Semantic Design Tokens</span>
+      <span class="font-mono-tech">React • Next.js • React Native • Node.js • Figma</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SLIDE-OVER DRAWER: LIVE TOKEN & ARCHITECTURE INSPECTOR
+       ======================================================================== -->
+  <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 z-50"></div>
+  <aside id="drawerPanel" class="drawer-panel fixed top-0 right-0 z-50 h-full w-full max-w-[440px] p-6 sm:p-8 overflow-y-auto flex flex-col justify-between">
+    <div id="drawerContent"></div>
+    <div class="pt-6 mt-6 border-t flex items-center justify-between text-xs" style="border-color: var(--border-hairline); color: var(--text-muted);">
+      <span>Figma → CSS Design System</span>
+      <button id="closeDrawerFooterBtn" type="button" class="font-semibold cursor-pointer" style="color: var(--text-primary);">Close [ESC]</button>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       PRINTABLE ATS RESUME MODAL
+       ======================================================================== -->
+  <div id="resumeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" style="background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(8px);">
+    <div class="w-full max-w-[820px] max-h-[90vh] rounded-3xl overflow-hidden flex flex-col bg-white text-slate-900 shadow-2xl">
+      <!-- Modal Header Bar -->
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span class="text-sm font-semibold">ATS-Optimized Resume (4+ Years Experience)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="printResumeBtn" type="button" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-white cursor-pointer">
+            Print / Save PDF
+          </button>
+          <button id="closeResumeBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Resume Content -->
+      <div id="printableResumeArea" class="p-6 sm:p-10 overflow-y-auto text-[13px] leading-relaxed bg-white text-slate-900">
+        <div class="text-center border-b-2 border-slate-800 pb-3 mb-4">
+          <h2 class="text-2xl font-extrabold tracking-tight uppercase text-slate-900">Yashwanth Khatri</h2>
+          <div class="text-sm font-bold text-sky-700 mt-0.5">Full-Stack &amp; Cross-Platform Product Engineer (React • Next.js • React Native • Node.js)</div>
+          <div class="text-xs text-slate-600 mt-1.5 flex flex-wrap justify-center gap-2.5">
+            <span>Vijayawada (Open to Bengaluru / Noida / Hyderabad / Remote)</span>
+            <span>•</span>
+            <span>+91 9908023400</span>
+            <span>•</span>
+            <span>yeshwanth.khatri123@gmail.com</span>
+            <span>•</span>
+            <span>linkedin.com/in/yashwanth-khatr</span>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Professional Summary</h3>
+          <p class="text-slate-700 text-justify">
+            Product-minded <strong>Full-Stack &amp; Cross-Platform Engineer</strong> with <strong>4+ years</strong> of production experience architecting end-to-end web storefronts, enterprise ERPs, and mobile ecosystems from ground zero. Deep proficiency in <strong>React.js, Next.js (SSR/SEO), React Native (iOS &amp; Android), Node.js, Express, TypeScript, and MongoDB/SQL</strong>, combined with UI/UX execution in <strong>Figma and semantic Design Tokens</strong>. Proven record of shipping 10+ production applications including BLE hardware telemetry systems and quick-commerce marketplaces.
+          </p>
+        </div>
+
+        <div class="mb-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Core Technical Stack</h3>
+          <div class="space-y-1 text-slate-700">
+            <div><strong class="text-slate-900">Frontend &amp; Design Systems:</strong> React.js, Next.js (SSR/ISR/SEO), TypeScript, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3, Figma, UI/UX Design Tokens, Redux Toolkit</div>
+            <div><strong class="text-slate-900">Mobile Engineering:</strong> React Native (iOS &amp; Android), Bluetooth Low Energy (BLE) Hardware SDKs, Offline SQLite Sync, 100m GPS Geofencing, Firebase Cloud Messaging (FCM), Android App Links</div>
+            <div><strong class="text-slate-900">Backend &amp; Databases:</strong> Node.js, Express.js, RESTful APIs, MVC Architecture, MongoDB, Mongoose, PostgreSQL/SQL Fundamentals, JWT &amp; Role-Based Access Control (RBAC)</div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Production Experience &amp; Shipped Ecosystems</h3>
+          <div class="flex justify-between items-baseline mb-1">
+            <span class="font-bold text-slate-900">Full-Stack &amp; React Native Product Engineer — <span class="text-sky-700">Premitus Software Solutions / Brickbucket</span></span>
+            <span class="text-xs font-semibold text-slate-500">4+ Years Experience</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700">
+            <li><strong>Brickbucket Buyer App &amp; Next.js Storefront:</strong> Built published Google Play app (<em>com.brickbucket.buyer</em>) and SEO-optimized Next.js storefront supporting 1-hour construction material delivery, guest-to-user cart merging, and Brick Points loyalty rewards.</li>
+            <li><strong>Measurit (BLE Spatial Measurement App):</strong> Integrated GLM Bluetooth laser rangefinder SDKs to parse real-time distance streams, auto-calculate surface areas, validate GPS coordinates, and generate instant client quotes.</li>
+            <li><strong>Multi-App Mobile &amp; Logistics Suite:</strong> Engineered Supplier, Field Associate, Marketing Associate, and Delivery Partner apps/web portals featuring offline-first local storage, 100m Haversine geofencing, photo PoD uploads, and FCM alerts.</li>
+            <li><strong>Brickbucket ERP &amp; Krafto Tiles Platform:</strong> Architected the centralized RBAC Admin ERP dashboard and launched the responsive <em>kraftotiles.com</em> brand &amp; e-catalogue platform in React.js and Tailwind CSS.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-1.5">Education</h3>
+          <div class="flex justify-between text-slate-700">
+            <span><strong class="text-slate-900">Bachelor of Technology (B.Tech) – Electrical &amp; Electronics Engineering</strong> — Andhra Loyola Institute of Engineering &amp; Technology</span>
+            <span class="text-xs font-semibold text-slate-500">2017 – 2021</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING TOAST NOTIFICATION
+       ======================================================================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full text-xs font-semibold flex items-center gap-2.5 shadow-xl opacity-0 pointer-events-none transition-all duration-300"
+       style="background-color: var(--text-primary); color: var(--bg-canvas);">
+    <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-emerald);"></span>
+    <span id="toastMessage">Copied to clipboard</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: THEME TOGGLE, FILTERS, CASE STUDIES, TOKEN INSPECTOR, RESUME
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. DUAL-THEME TOGGLE (LIGHT DEFAULT <-> DARK MODE)
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const drawerPanel = document.getElementById('drawerPanel');
+      const drawerContent = document.getElementById('drawerContent');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        localStorage.setItem('yk-portfolio-theme', theme);
+        if (theme === 'dark') {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        } else {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        }
+        if (drawerPanel.classList.contains('open')) {
+          renderTokenDrawer();
+        }
+      }
+
+      const initialTheme = localStorage.getItem('yk-portfolio-theme') || 'light';
+      applyTheme(initialTheme);
+
+      themeToggleBtn.addEventListener('click', () => {
+        const nextTheme = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(nextTheme);
+      });
+
+      // 2. INTERACTIVE ECOSYSTEM BENTO FILTERING
+      const filterBtns = document.querySelectorAll('#ecosystemFilters .filter-pill');
+      const cards = document.querySelectorAll('#bentoGrid article');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+
+          cards.forEach(card => {
+            const categories = card.getAttribute('data-category') || '';
+            if (filter === 'all' || categories.includes(filter)) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // 3. DEEP-DIVE ENGINEERING CASE STUDIES (3 TABS)
+      const caseStudies = [
+        {
+          badge: '01 • Hardware Telemetry & Spatial Engine',
+          badgeColor: 'var(--accent-indigo)',
+          badgeSoft: 'var(--accent-indigo-soft)',
+          title: 'Measurit: Live BLE Rangefinder Telemetry & Geometric Area Solver',
+          focus: 'Real-time GATT packet streaming from GLM Bluetooth laser rangefinders directly into cross-platform geometric area & quotation solvers.',
+          architecture: [
+            {
+              heading: 'BLE SDK Lifecycle & Unmount Cleanup',
+              body: 'Built dedicated React Native native-bridge hooks managing Bluetooth peripheral discovery, automatic reconnection, and strict event-listener teardown on unmount to eliminate memory leaks.'
+            },
+            {
+              heading: 'Debounce Filtering & Hex Stream Parsing',
+              body: 'Decoded raw hexadecimal GATT characteristic packets into calibrated metric/imperial readings with debounce guards to prevent duplicate trigger captures.'
+            },
+            {
+              heading: 'Geometric Area Solver & Instant Quote Sync',
+              body: 'Engineered automated perimeter, deduction, and surface-area solvers that map directly to SKU material quantities and generate offline-ready PDF estimates.'
+            }
+          ],
+          outcome: 'Zero-error live hardware capture and instant on-site client estimates, cutting manual measurement turnaround by over 80%.'
+        },
+        {
+          badge: '02 • Multi-Sided Quick-Commerce Ecosystem',
+          badgeColor: 'var(--accent-sky)',
+          badgeSoft: 'var(--accent-sky-soft)',
+          title: 'Brickbucket: Coordinating Cross-Platform Mobile & Next.js Storefront on One Core',
+          focus: 'Synchronizing buyers, suppliers, field agents, and logistics fleets in real time across iOS, Android, Next.js SSR, and centralized Node.js APIs.',
+          architecture: [
+            {
+              heading: 'Shared Design Tokens Across Cross-Platform Apps',
+              body: 'Standardized spacing, typography, and semantic color tokens across Customer, Supplier, Field, Marketing, and Delivery apps for rapid UI velocity.'
+            },
+            {
+              heading: 'Next.js SSR Storefront & Guest-to-User Cart Merge',
+              body: 'Architected SEO-friendly dynamic category/location pages with server-side rendering and atomic cart merging when anonymous shoppers authenticate via OTP.'
+            },
+            {
+              heading: 'Node.js / Express MVC APIs & Killed-State FCM Deep Linking',
+              body: 'Designed RBAC-secured REST endpoints (<200ms latency) and configured Firebase Cloud Messaging data payloads so urgent RFQ alerts open directly into active screens even from killed app state.'
+            }
+          ],
+          outcome: 'Unified real-time order lifecycle across web and mobile surfaces with 95+ Lighthouse scores and strong organic search visibility.'
+        },
+        {
+          badge: '03 • Last-Mile Geofencing & Offline Field Resilience',
+          badgeColor: 'var(--accent-emerald)',
+          badgeSoft: 'var(--accent-emerald-soft)',
+          title: '100m Haversine Geofencing & Zero-Data-Loss Field Operations',
+          focus: 'Designing deterministic location verification and offline-first local sync queues for high-reliability field and fleet operations.',
+          architecture: [
+            {
+              heading: '100m Haversine Geofencing Validation',
+              body: 'Implemented real-time coordinate distance checks inside the Delivery Partner app, unlocking final handoff actions only when the driver enters the verified 100-meter site radius.'
+            },
+            {
+              heading: 'Optimistic Local State Queues',
+              body: 'Persisted field inspections, GPS timestamps, and lead forms in local SQLite/storage queues that automatically reconcile with Node.js APIs once connectivity resumes.'
+            },
+            {
+              heading: 'Multipart Photo Proof Before OTP Release',
+              body: 'Enforced compressed camera proof-of-delivery uploads prior to customer OTP verification, creating an auditable chain of custody for every shipment.'
+            }
+          ],
+          outcome: 'Verifiable proof of delivery on every trip and zero data loss for field and marketing teams operating in low-network zones.'
+        }
+      ];
+
+      const casePanel = document.getElementById('caseStudyPanel');
+      const caseTabBtns = document.querySelectorAll('#caseTabsBar .case-tab');
+
+      function renderCaseStudy(idx) {
+        const cs = caseStudies[idx];
+        casePanel.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-[11.5px] font-mono-tech font-semibold"
+                    style="background-color: ${cs.badgeSoft}; color: ${cs.badgeColor};">
+                ${cs.badge}
+              </span>
+              <h3 class="text-2xl sm:text-[27px] font-bold tracking-tight leading-snug">
+                ${cs.title}
+              </h3>
+              <div class="surface-alt p-4">
+                <div class="text-[11px] font-mono-tech uppercase font-semibold mb-1" style="color: var(--text-muted);">Architectural Focus</div>
+                <p class="text-[14px] leading-relaxed" style="color: var(--text-secondary);">${cs.focus}</p>
+              </div>
+              <div class="surface-alt p-4" style="border-left: 3px solid ${cs.badgeColor};">
+                <div class="text-[11px] font-mono-tech uppercase font-semibold mb-1" style="color: ${cs.badgeColor};">Production Impact</div>
+                <p class="text-[14px] font-medium leading-relaxed" style="color: var(--text-primary);">${cs.outcome}</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3.5">
+              <div class="text-xs font-mono-tech uppercase tracking-wider font-semibold" style="color: var(--text-muted);">
+                System Architecture &amp; Edge-Case Engineering
+              </div>
+              ${cs.architecture.map(item => `
+                <div class="surface-alt p-4 sm:p-5">
+                  <div class="font-mono-tech text-[13.5px] font-semibold mb-1.5" style="color: var(--text-primary);">${item.heading}</div>
+                  <p class="text-[13.5px] leading-relaxed" style="color: var(--text-secondary);">${item.body}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      caseTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          caseTabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCaseStudy(Number(btn.getAttribute('data-tab')));
+        });
+      });
+
+      renderCaseStudy(0);
+
+      // 4. LIVE TOKEN & ARCHITECTURE INSPECTOR DRAWER
+
+      function openTokenDrawer() {
+        renderTokenDrawer();
+        drawerBackdrop.classList.add('open');
+        drawerPanel.classList.add('open');
+      }
+
+      function closeTokenDrawer() {
+        drawerBackdrop.classList.remove('open');
+        drawerPanel.classList.remove('open');
+      }
+
+      function renderTokenDrawer() {
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        const tokenList = [
+          { name: '--bg-canvas', val: isDark ? '#000000' : '#F5F5F7', label: 'Base Viewport Canvas' },
+          { name: '--bg-surface', val: isDark ? '#111827' : '#FFFFFF', label: 'Elevated Bento Card' },
+          { name: '--text-primary', val: isDark ? '#F8FAFC' : '#0F172A', label: 'Primary Display Ink' },
+          { name: '--text-secondary', val: isDark ? '#94A3B8' : '#475569', label: 'Editorial Body Copy' },
+          { name: '--accent-sky', val: isDark ? '#38BDF8' : '#0284C7', label: 'Primary Web Accent (Sky)' },
+          { name: '--accent-indigo', val: isDark ? '#818CF8' : '#4F46E5', label: 'Mobile & BLE Accent (Indigo)' },
+          { name: '--accent-emerald', val: isDark ? '#10B981' : '#059669', label: 'Live Availability Indicator' },
+          { name: '--radius-card', val: '24px', label: 'Apple Squircle Card Radius' }
+        ];
+
+        drawerContent.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono-tech font-semibold"
+                    style="background-color: var(--accent-sky-soft); color: var(--accent-sky);">
+                LIVE TOKEN INSPECTOR (${isDark ? 'DARK' : 'LIGHT'})
+              </span>
+              <button id="closeDrawerTopBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
+                      style="background-color: var(--bg-pill); color: var(--text-primary);">✕</button>
+            </div>
+
+            <h3 class="text-2xl font-bold tracking-tight mb-2">Semantic Design Tokens</h3>
+            <p class="text-[13.5px] leading-relaxed mb-5" style="color: var(--text-secondary);">
+              Mirrors my Figma Variable architecture in CSS custom properties. Click any token to copy its CSS declaration, or toggle Light/Dark mode in the header to watch values update live.
+            </p>
+
+            <div class="space-y-2.5 mb-6">
+              ${tokenList.map(t => `
+                <button type="button" data-copy="${t.name}: ${t.val};" data-toast="Copied ${t.name}"
+                        class="drawer-copy-btn surface-alt w-full p-3.5 flex items-center justify-between text-left hover:border-sky-500 transition-colors cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-lg border shrink-0"
+                          style="background-color: ${t.val.startsWith('#') ? t.val : 'var(--accent-sky)'}; border-color: var(--border-strong);"></span>
+                    <div>
+                      <div class="font-mono-tech text-xs font-semibold" style="color: var(--text-primary);">${t.name}</div>
+                      <div class="text-[11px]" style="color: var(--text-muted);">${t.label}</div>
+                    </div>
+                  </div>
+                  <span class="font-mono-tech text-xs font-semibold" style="color: var(--accent-sky);">${t.val}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <button id="copyFullTokensBtn" type="button" class="btn-primary w-full py-3 text-xs font-mono-tech cursor-pointer">
+              Copy Full :root CSS Token Block
+            </button>
+          </div>
+        `;
+
+        document.getElementById('closeDrawerTopBtn').addEventListener('click', closeTokenDrawer);
+        drawerContent.querySelectorAll('.drawer-copy-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            copyToClipboard(btn.getAttribute('data-copy'), btn.getAttribute('data-toast'));
+          });
+        });
+        document.getElementById('copyFullTokensBtn').addEventListener('click', () => {
+          const block = `:root {\n  --bg-canvas: #F5F5F7;\n  --bg-surface: #FFFFFF;\n  --text-primary: #0F172A;\n  --text-secondary: #475569;\n  --accent-sky: #0284C7;\n  --accent-indigo: #4F46E5;\n  --accent-emerald: #059669;\n  --radius-card: 24px;\n}`;
+          copyToClipboard(block, 'Full :root CSS token block copied');
+        });
+      }
+
+      document.getElementById('openTokensBtn').addEventListener('click', openTokenDrawer);
+      drawerBackdrop.addEventListener('click', closeTokenDrawer);
+      document.getElementById('closeDrawerFooterBtn').addEventListener('click', closeTokenDrawer);
+
+      // 5. ATS RESUME MODAL & PRINT HANDLER
+      const resumeModal = document.getElementById('resumeModal');
+
+      function openResumeModal() {
+        resumeModal.classList.remove('hidden');
+        resumeModal.classList.add('flex');
+      }
+
+      function closeResumeModal() {
+        resumeModal.classList.add('hidden');
+        resumeModal.classList.remove('flex');
+      }
+
+      document.getElementById('openResumeHeaderBtn').addEventListener('click', openResumeModal);
+      document.getElementById('openResumeHeroBtn').addEventListener('click', openResumeModal);
+      document.getElementById('openResumeFooterBtn').addEventListener('click', openResumeModal);
+      document.getElementById('closeResumeBtn').addEventListener('click', closeResumeModal);
+      document.getElementById('printResumeBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      resumeModal.addEventListener('click', (e) => {
+        if (e.target === resumeModal) closeResumeModal();
+      });
+
+      // 6. CLIPBOARD COPY & TOAST SYSTEM
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.style.opacity = '1';
+        toastEl.style.transform = 'translate(-50%, -6px)';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.style.opacity = '0';
+          toastEl.style.transform = 'translate(-50%, 0)';
+        }, 2500);
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg);
+        } catch (err) {
+          showToast('Copy failed — please copy manually');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function copyToClipboard(text, msg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      document.querySelectorAll('.copy-trigger').forEach(el => {
+        el.addEventListener('click', () => {
+          copyToClipboard(el.getAttribute('data-copy'), el.getAttribute('data-toast'));
+        });
+      });
+
+      document.getElementById('copyScreeningBtn').addEventListener('click', () => {
+        const screeningText = [
+          'Candidate: Yashwanth Khatri',
+          'Role: Full-Stack & Cross-Platform Product Engineer',
+          'Total Experience: 4+ Years',
+          'Primary Stack: React.js, Next.js (SSR/SEO), React Native (iOS & Android), Node.js, Express, TypeScript, MongoDB/SQL, BLE Hardware SDK, Figma Design Tokens',
+          'Shipped Systems: 50+ Cross-Platform Apps & Releases (Flagships: Brickbucket Buyer App & Next.js Storefront, Measurit BLE App, Supplier/Field/Marketing/Delivery Apps, Brickbucket ERP, Krafto Tiles)',
+          'Notice Period: 30 Days',
+          'Current Location: Vijayawada (Open to Bengaluru, Noida, Hyderabad & Remote)',
+          'Contact: +91 9908023400 | yeshwanth.khatri123@gmail.com | linkedin.com/in/yashwanth-khatr'
+        ].join(' | ');
+        copyToClipboard(screeningText, 'HR Screening Summary copied to clipboard');
+      });
+
+      // Escape key closes drawer or modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeTokenDrawer();
+          closeResumeModal();
+        }
+      });
+
+      // 7. SCROLL REVEAL OBSERVER
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    });
+  </script>
+</body>
+</html>
